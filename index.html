@@ -5,10 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Personal portfolio of Marc Andrei, an IT student and aspiring web developer."
+      content="Personal portfolio of Marc Andrei, an IT student and aspiring web developer building clean, functional, and responsive websites."
     />
     <title>Marc Andrei — Portfolio</title>
     <link rel="icon" type="image/svg+xml" href="Logo.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
 
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -22,140 +29,176 @@
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
       rel="stylesheet"
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
-      rel="stylesheet"
-    />
 
     <link href="style.css" rel="stylesheet" />
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg site-nav fixed-top">
+    <header class="site-header">
       <div class="container">
-        <a class="navbar-brand nav-logo" href="#home" aria-label="Marc Andrei — home">
-          <img
-            src="Logo.svg"
-            alt="Marc Andrei logo"
-            class="logo-img"
-            width="622"
-            height="282"
-          />
-        </a>
-        <button
-          class="navbar-toggler nav-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#portfolioNav"
-          aria-controls="portfolioNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
+        <nav
+          class="navbar navbar-expand-lg site-nav"
+          aria-label="Primary navigation"
         >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="portfolioNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-            <li class="nav-item">
-              <a class="nav-link nav-link-item" href="#home">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link nav-link-item" href="#about">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link nav-link-item" href="#skills">Skills</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link nav-link-item" href="#personal">Personal</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link nav-link-item" href="#projects">Projects</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link nav-link-item" href="#contact">Contact</a>
-            </li>
-            <li class="nav-item ms-lg-2">
+          <a
+            class="navbar-brand nav-logo"
+            href="#home"
+            aria-label="Marc Andrei — home"
+          >
+            <img
+              src="Logo.svg"
+              alt="Marc Andrei logo"
+              class="logo-img"
+              width="622"
+              height="282"
+            />
+          </a>
+
+          <div class="nav-controls d-flex align-items-center gap-2 d-lg-none">
+            <button
+              class="theme-toggle"
+              type="button"
+              data-theme-toggle
+              aria-label="Switch to dark theme"
+              title="Toggle light / dark theme"
+            >
+              <i class="bi bi-moon" data-theme-icon aria-hidden="true"></i>
+            </button>
+            <button
+              class="navbar-toggler nav-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#portfolioNav"
+              aria-controls="portfolioNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="collapse navbar-collapse" id="portfolioNav">
+            <ul class="navbar-nav mx-auto align-items-lg-center nav-pill-list">
+              <li class="nav-item">
+                <a class="nav-link nav-link-item active" href="#home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-link-item" href="#about">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-link-item" href="#skills">Skills</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-link-item" href="#personal">Personal</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-link-item" href="#projects">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-link-item" href="#contact">Contact</a>
+              </li>
+            </ul>
+
+            <div class="nav-actions d-none d-lg-flex align-items-center gap-2">
               <button
                 class="theme-toggle"
                 id="themeToggle"
                 type="button"
+                data-theme-toggle
                 aria-label="Switch to dark theme"
                 title="Toggle light / dark theme"
               >
-                <i class="bi bi-moon" id="themeIcon" aria-hidden="true"></i>
+                <i
+                  class="bi bi-moon"
+                  id="themeIcon"
+                  data-theme-icon
+                  aria-hidden="true"
+                ></i>
               </button>
-            </li>
-          </ul>
-        </div>
+              <a href="#contact" class="nav-cta">
+                Let's talk <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </nav>
       </div>
-    </nav>
+    </header>
 
     <main>
-      <section id="home" class="hero-section section-space">
+      <section id="home" class="hero-section">
         <div class="container">
-          <div class="row align-items-center gy-5">
+          <div class="row align-items-center gy-5 gx-lg-5">
             <div class="col-lg-7">
-              <p class="eyebrow">
-                <span class="eyebrow-line"></span> IT STUDENT · ASPIRING WEB
-                DEVELOPER
-              </p>
+              <div class="hero-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>IT STUDENT · ASPIRING WEB DEVELOPER</span>
+              </div>
+
               <h1 class="hero-title">
-                Building digital<br />experiences with <em>purpose.</em>
+                Building digital<br />
+                experiences with <em>purpose.</em>
               </h1>
+
               <p class="hero-description">
                 Hello, I'm Marc Andrei — a BS Information Technology student
-                interested in building clean, functional, and responsive
-                websites.
+                based in the Philippines focused on crafting clean, functional,
+                and responsive web interfaces.
               </p>
+
               <div class="d-flex flex-wrap gap-3 hero-actions">
-                <a href="#projects" class="button button-dark"
-                  >Explore my work <i class="bi bi-arrow-up-right"></i
-                ></a>
-                <a href="#contact" class="button button-outline"
-                  >Get in touch</a
-                >
+                <a href="#projects" class="button button-primary">
+                  Explore my work
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+                <a href="#contact" class="button button-outline">
+                  Get in touch
+                </a>
               </div>
             </div>
 
             <div class="col-lg-5">
-              <div class="hero-portrait-wrap">
-                <img
-                  src="2x2 Standard Pic.jpg"
-                  alt="Portrait of Marc Andrei"
-                  class="hero-portrait"
-                  data-fallback="portrait"
-                />
-                <div class="portrait-caption">
-                  <span class="note-number">01 / INTRODUCTION</span>
-                  <p>
-                    Curious by nature. Focused on learning. Interested in the
-                    details that make digital experiences work.
-                  </p>
-                  <div class="note-bottom">
-                    <span>BASED IN THE PHILIPPINES</span
-                    ><i class="bi bi-arrow-down-right"></i>
+              <div class="hero-portrait-frame">
+                <div class="hero-portrait-media">
+                  <img
+                    src="2x2 Standard Pic.jpg"
+                    alt="Portrait of Marc Andrei"
+                    class="hero-portrait"
+                    data-fallback="portrait"
+                  />
+                </div>
+                <div class="hero-portrait-meta">
+                  <div>
+                    <span class="meta-kicker">01 / INTRODUCTION</span>
+                    <p class="meta-quote">
+                      Curious by nature. Focused on the details that make
+                      digital products feel effortless.
+                    </p>
+                  </div>
+                  <div class="meta-footer">
+                    <span>
+                      <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                      PHILIPPINES
+                    </span>
+                    <a href="#about" class="meta-jump" aria-label="Scroll to about section">
+                      <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
           <div class="hero-bottom">
             <span>PORTFOLIO · <span id="heroYear">2026</span></span>
-            <a href="#about"
-              >SCROLL TO EXPLORE <i class="bi bi-arrow-down"></i
-            ></a>
+            <a href="#about" class="scroll-cue">
+              SCROLL TO EXPLORE <i class="bi bi-arrow-down" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
       </section>
 
       <section id="about" class="section-space section-paper">
         <div class="container">
-          <div class="section-heading row align-items-end gy-3">
+          <div class="section-heading row align-items-end gy-3 reveal">
             <div class="col-lg-7">
               <p class="eyebrow">01 — ABOUT ME</p>
               <h2 class="section-title">
@@ -171,52 +214,88 @@
             </div>
           </div>
 
-          <div class="stats-row row g-0">
-            <div class="col-4 stat-item">
-              <span class="stat-number">01</span>
-              <span class="stat-label">Student developer</span>
+          <div class="overview-strip row g-0 reveal">
+            <div class="col-md-4 overview-cell">
+              <span class="overview-label">PRIMARY FOCUS</span>
+              <span class="overview-value">Web Development &amp; UI</span>
             </div>
-
-            <div class="col-4 stat-item">
-              <span class="stat-number">Web Development</span>
-              <span class="stat-label">Area of interest</span>
+            <div class="col-md-4 overview-cell">
+              <span class="overview-label">CURRENT STATUS</span>
+              <span class="overview-value">BSIT Student · Open to Collaborate</span>
             </div>
-
-            <div class="col-4 stat-item">
-              <span class="stat-number" id="githubRepoCount">—</span>
-              <span class="stat-label">Public GitHub repositories</span>
+            <div class="col-md-4 overview-cell">
+              <span class="overview-label">PUBLIC GITHUB REPOSITORIES</span>
+              <span class="overview-value overview-value-mono" id="githubRepoCount">—</span>
             </div>
           </div>
 
-          <div class="row g-5 education-layout">
+          <div class="row g-5 education-layout reveal">
             <div class="col-lg-4">
               <p class="eyebrow">EDUCATION</p>
-              <h3 class="subheading">Where I'm learning</h3>
+              <h3 class="subheading">Academic background</h3>
+              <p class="education-aside">
+                A chronological look at my formal education and current
+                undergraduate track in Information Technology.
+              </p>
             </div>
+
             <div class="col-lg-8">
-              <div class="education-item">
-                <span class="education-date">PRESENT</span>
-                <div>
-                  <h4>
-                    Polytechnic University of the Philippines — Sto. Tomas
-                  </h4>
-                  <p>BS Information Technology · Currently enrolled</p>
-                </div>
-              </div>
-              <div class="education-item">
-                <span class="education-date">2024</span>
-                <div>
-                  <h4>Calamba Institute — Halang</h4>
-                  <p>Senior High School · STEM Strand</p>
-                </div>
-              </div>
-              <div class="education-item">
-                <span class="education-date">2017</span>
-                <div>
-                  <h4>Canlubang Christian School Inc.</h4>
-                  <p>Elementary education · Calamba City, Laguna</p>
-                </div>
-              </div>
+              <ol class="education-timeline">
+                <li class="timeline-item is-current">
+                  <span class="timeline-node" aria-hidden="true"></span>
+                  <div class="timeline-card">
+                    <div class="timeline-head">
+                      <span class="timeline-period">PRESENT</span>
+                      <span class="timeline-status status-active">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Currently Enrolled
+                      </span>
+                    </div>
+                    <h4 class="timeline-degree">
+                      Bachelor of Science in Information Technology
+                    </h4>
+                    <p class="timeline-school">
+                      Polytechnic University of the Philippines — Sto. Tomas
+                    </p>
+                    <p class="timeline-note">
+                      Focusing on web technologies, software fundamentals, and
+                      database-driven application design.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="timeline-item">
+                  <span class="timeline-node" aria-hidden="true"></span>
+                  <div class="timeline-card">
+                    <div class="timeline-head">
+                      <span class="timeline-period">2024</span>
+                      <span class="timeline-status">Completed</span>
+                    </div>
+                    <h4 class="timeline-degree">
+                      Senior High School — STEM Strand
+                    </h4>
+                    <p class="timeline-school">Calamba Institute — Halang</p>
+                    <p class="timeline-note">
+                      Science, Technology, Engineering, and Mathematics track.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="timeline-item">
+                  <span class="timeline-node" aria-hidden="true"></span>
+                  <div class="timeline-card">
+                    <div class="timeline-head">
+                      <span class="timeline-period">2017</span>
+                      <span class="timeline-status">Completed</span>
+                    </div>
+                    <h4 class="timeline-degree">Elementary Education</h4>
+                    <p class="timeline-school">
+                      Canlubang Christian School Inc.
+                    </p>
+                    <p class="timeline-note">Calamba City, Laguna</p>
+                  </div>
+                </li>
+              </ol>
             </div>
           </div>
         </div>
@@ -224,7 +303,7 @@
 
       <section id="skills" class="section-space">
         <div class="container">
-          <div class="section-heading row align-items-end gy-3">
+          <div class="section-heading row align-items-end gy-3 reveal">
             <div class="col-lg-7">
               <p class="eyebrow">02 — TOOLKIT</p>
               <h2 class="section-title">Skills &amp; <em>tools.</em></h2>
@@ -237,12 +316,17 @@
             </div>
           </div>
 
-          <div class="skill-tabs" role="tablist" aria-label="Skill categories">
+          <div
+            class="skill-tabs reveal"
+            role="tablist"
+            aria-label="Skill categories"
+          >
             <button
               class="skill-tab active"
               type="button"
               role="tab"
               aria-selected="true"
+              aria-controls="tab-frontend"
               data-tab="frontend"
             >
               Frontend
@@ -252,111 +336,125 @@
               type="button"
               role="tab"
               aria-selected="false"
+              aria-controls="tab-backend"
               data-tab="backend"
             >
-              Backend &amp; data
+              Backend &amp; Data
             </button>
             <button
               class="skill-tab"
               type="button"
               role="tab"
               aria-selected="false"
+              aria-controls="tab-tools"
               data-tab="tools"
             >
               Tools
             </button>
           </div>
 
-          <div class="skill-panel" id="tab-frontend" role="tabpanel">
+          <div class="skill-panel reveal" id="tab-frontend" role="tabpanel">
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">01</span>
-                  <div class="skill-icons">
-                    <i
-                      class="devicon-html5-plain colored"
-                      aria-label="HTML5"
-                    ></i
-                    ><i
-                      class="devicon-css3-plain colored"
-                      aria-label="CSS3"
-                    ></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">01</span>
+                    <div class="skill-icons">
+                      <i
+                        class="devicon-html5-plain colored"
+                        aria-label="HTML5"
+                      ></i>
+                      <i
+                        class="devicon-css3-plain colored"
+                        aria-label="CSS3"
+                      ></i>
+                    </div>
                   </div>
                   <h3>HTML &amp; CSS</h3>
                   <p>
                     Structuring pages and styling responsive layouts with
-                    reusable classes and CSS rules.
+                    reusable classes and clean CSS architecture.
                   </p>
                 </article>
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">02</span>
-                  <div class="skill-icons">
-                    <i
-                      class="devicon-bootstrap-plain colored"
-                      aria-label="Bootstrap"
-                    ></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">02</span>
+                    <div class="skill-icons">
+                      <i
+                        class="devicon-bootstrap-plain colored"
+                        aria-label="Bootstrap"
+                      ></i>
+                    </div>
                   </div>
                   <h3>Bootstrap</h3>
                   <p>
                     Using the grid system and utility classes to build layouts
-                    that adapt to screen sizes.
+                    that adapt smoothly across screen sizes.
                   </p>
                 </article>
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">03</span>
-                  <div class="skill-icons">
-                    <i
-                      class="devicon-javascript-plain colored"
-                      aria-label="JavaScript"
-                    ></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">03</span>
+                    <div class="skill-icons">
+                      <i
+                        class="devicon-javascript-plain colored"
+                        aria-label="JavaScript"
+                      ></i>
+                    </div>
                   </div>
                   <h3>JavaScript</h3>
                   <p>
-                    Adding interactions with event listeners, DOM selection, and
-                    basic client-side logic.
+                    Adding interactions with event listeners, DOM manipulation,
+                    and client-side logic.
                   </p>
                 </article>
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">04</span>
-                  <div class="skill-icons">
-                    <i class="bi bi-phone" aria-hidden="true"></i
-                    ><i class="bi bi-tablet" aria-hidden="true"></i
-                    ><i class="bi bi-laptop" aria-hidden="true"></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">04</span>
+                    <div class="skill-icons">
+                      <i class="bi bi-phone" aria-hidden="true"></i>
+                      <i class="bi bi-tablet" aria-hidden="true"></i>
+                      <i class="bi bi-laptop" aria-hidden="true"></i>
+                    </div>
                   </div>
-                  <h3>Responsive design</h3>
+                  <h3>Responsive Design</h3>
                   <p>
-                    Considering how page layouts and content behave on mobile,
-                    tablet, and desktop.
+                    Considering how page layouts, typography, and content behave
+                    on mobile, tablet, and desktop.
                   </p>
                 </article>
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">05</span>
-                  <div class="skill-icons">
-                    <i class="bi bi-palette" aria-hidden="true"></i
-                    ><i class="bi bi-layout-wtf" aria-hidden="true"></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">05</span>
+                    <div class="skill-icons">
+                      <i class="bi bi-palette" aria-hidden="true"></i>
+                      <i class="bi bi-layout-wtf" aria-hidden="true"></i>
+                    </div>
                   </div>
                   <h3>UI / UX</h3>
                   <p>
-                    Exploring layout, hierarchy, spacing, and usability when
-                    designing interfaces.
+                    Exploring layout hierarchy, spacing, and usability when
+                    designing intuitive interfaces.
                   </p>
                 </article>
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">06</span>
-                  <div class="skill-icons">
-                    <i class="bi bi-bezier2" aria-hidden="true"></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">06</span>
+                    <div class="skill-icons">
+                      <i class="bi bi-bezier2" aria-hidden="true"></i>
+                    </div>
                   </div>
-                  <h3>Visual design</h3>
+                  <h3>Visual Design</h3>
                   <p>
                     Practicing consistent typography, color choices, alignment,
                     and visual balance.
@@ -370,9 +468,11 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">01</span>
-                  <div class="skill-icons">
-                    <i class="devicon-php-plain colored" aria-label="PHP"></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">01</span>
+                    <div class="skill-icons">
+                      <i class="devicon-php-plain colored" aria-label="PHP"></i>
+                    </div>
                   </div>
                   <h3>PHP</h3>
                   <p>
@@ -383,12 +483,14 @@
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">02</span>
-                  <div class="skill-icons">
-                    <i
-                      class="devicon-mysql-plain colored"
-                      aria-label="MySQL"
-                    ></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">02</span>
+                    <div class="skill-icons">
+                      <i
+                        class="devicon-mysql-plain colored"
+                        aria-label="MySQL"
+                      ></i>
+                    </div>
                   </div>
                   <h3>MySQL</h3>
                   <p>
@@ -399,12 +501,14 @@
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">03</span>
-                  <div class="skill-icons">
-                    <i class="bi bi-database" aria-hidden="true"></i
-                    ><i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">03</span>
+                    <div class="skill-icons">
+                      <i class="bi bi-database" aria-hidden="true"></i>
+                      <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+                    </div>
                   </div>
-                  <h3>CRUD concepts</h3>
+                  <h3>CRUD Concepts</h3>
                   <p>
                     Understanding create, read, update, and delete operations in
                     data-driven applications.
@@ -418,12 +522,14 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">01</span>
-                  <div class="skill-icons">
-                    <i
-                      class="devicon-vscode-plain colored"
-                      aria-label="Visual Studio Code"
-                    ></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">01</span>
+                    <div class="skill-icons">
+                      <i
+                        class="devicon-vscode-plain colored"
+                        aria-label="Visual Studio Code"
+                      ></i>
+                    </div>
                   </div>
                   <h3>Visual Studio Code</h3>
                   <p>Writing and organizing project files in a code editor.</p>
@@ -431,30 +537,37 @@
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">02</span>
-                  <div class="skill-icons">
-                    <i class="devicon-git-plain colored" aria-label="Git"></i
-                    ><i class="devicon-github-original" aria-label="GitHub"></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">02</span>
+                    <div class="skill-icons">
+                      <i class="devicon-git-plain colored" aria-label="Git"></i>
+                      <i
+                        class="devicon-github-original"
+                        aria-label="GitHub"
+                      ></i>
+                    </div>
                   </div>
                   <h3>Git &amp; GitHub</h3>
                   <p>
-                    Learning version control and ways to track and share code
-                    changes.
+                    Using version control to track changes, collaborate, and
+                    share code repositories.
                   </p>
                 </article>
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">03</span>
-                  <div class="skill-icons">
-                    <i
-                      class="devicon-figma-plain colored"
-                      aria-label="Figma"
-                    ></i
-                    ><i
-                      class="devicon-canva-original colored"
-                      aria-label="Canva"
-                    ></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">03</span>
+                    <div class="skill-icons">
+                      <i
+                        class="devicon-figma-plain colored"
+                        aria-label="Figma"
+                      ></i>
+                      <i
+                        class="devicon-canva-original colored"
+                        aria-label="Canva"
+                      ></i>
+                    </div>
                   </div>
                   <h3>Figma &amp; Canva</h3>
                   <p>
@@ -465,12 +578,14 @@
               </div>
               <div class="col">
                 <article class="skill-card">
-                  <span class="skill-index">04</span>
-                  <div class="skill-icons">
-                    <i
-                      class="devicon-python-plain colored"
-                      aria-label="Python"
-                    ></i>
+                  <div class="skill-card-top">
+                    <span class="skill-index">04</span>
+                    <div class="skill-icons">
+                      <i
+                        class="devicon-python-plain colored"
+                        aria-label="Python"
+                      ></i>
+                    </div>
                   </div>
                   <h3>Python</h3>
                   <p>
@@ -486,7 +601,7 @@
 
       <section id="personal" class="section-space section-paper">
         <div class="container">
-          <div class="section-heading row align-items-end gy-3">
+          <div class="section-heading row align-items-end gy-3 reveal">
             <div class="col-lg-7">
               <p class="eyebrow">03 — BEYOND THE CODE</p>
               <h2 class="section-title">What shapes <em>me.</em></h2>
@@ -499,8 +614,7 @@
             </div>
           </div>
 
-          <div class="shape-grid">
-            <!-- Flippable calling card -->
+          <div class="shape-grid reveal">
             <article class="shape-card shape-flip">
               <div class="shape-flip-copy">
                 <div class="shape-top">
@@ -598,7 +712,7 @@
 
       <section id="projects" class="section-space">
         <div class="container">
-          <div class="section-heading row align-items-end gy-3">
+          <div class="section-heading row align-items-end gy-3 reveal">
             <div class="col-lg-7">
               <p class="eyebrow">04 — SELECTED WORK</p>
               <h2 class="section-title">Things I've <em>worked on.</em></h2>
@@ -609,7 +723,8 @@
               </p>
             </div>
           </div>
-          <div class="row row-cols-1 row-cols-md-2 g-4">
+
+          <div class="row row-cols-1 row-cols-md-2 g-4 reveal">
             <div class="col">
               <article class="project-card">
                 <div class="project-visual">
@@ -619,7 +734,8 @@
                     class="project-image"
                     loading="lazy"
                     data-fallback="watch"
-                  /><span class="project-image-label">PROJECT 01</span>
+                  />
+                  <span class="project-image-label">01</span>
                 </div>
                 <div class="project-content">
                   <p class="project-meta">WEB DESIGN · E-COMMERCE CONCEPT</p>
@@ -630,18 +746,21 @@
                     user-friendly shopping flow.
                   </p>
                   <div class="project-footer">
-                    <span>HTML · CSS · FLASK / SQLITE*</span
-                    ><a
+                    <span class="project-stack">HTML · CSS · FLASK / SQLITE</span>
+                    <a
                       href="https://github.com/"
                       class="project-link"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Project details <i class="bi bi-arrow-up-right"></i
-                    ></a>
+                    >
+                      Project details
+                      <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
                   </div>
                 </div>
               </article>
             </div>
+
             <div class="col">
               <article class="project-card">
                 <div class="project-visual">
@@ -651,7 +770,8 @@
                     class="project-image"
                     loading="lazy"
                     data-fallback="portfolio"
-                  /><span class="project-image-label">PROJECT 02</span>
+                  />
+                  <span class="project-image-label">02</span>
                 </div>
                 <div class="project-content">
                   <p class="project-meta">PERSONAL WEBSITE</p>
@@ -663,14 +783,16 @@
                     grows.
                   </p>
                   <div class="project-footer">
-                    <span>HTML · CSS · JS · BOOTSTRAP</span
-                    ><a href="#home" class="project-link"
-                      >View this site <i class="bi bi-arrow-up-right"></i
-                    ></a>
+                    <span class="project-stack">HTML · CSS · JS · BOOTSTRAP</span>
+                    <a href="#home" class="project-link">
+                      View this site
+                      <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
                   </div>
                 </div>
               </article>
             </div>
+
             <div class="col">
               <article class="project-card">
                 <div class="project-visual">
@@ -680,7 +802,8 @@
                     class="project-image"
                     loading="lazy"
                     data-fallback="game"
-                  /><span class="project-image-label">PROJECT 03</span>
+                  />
+                  <span class="project-image-label">03</span>
                 </div>
                 <div class="project-content">
                   <p class="project-meta">GAME DEVELOPMENT</p>
@@ -691,14 +814,16 @@
                     custom-designed visual assets.
                   </p>
                   <div class="project-footer">
-                    <span>PYTHON · PYGAME*</span
-                    ><a
+                    <span class="project-stack">PYTHON · PYGAME</span>
+                    <a
                       href="https://github.com/"
                       class="project-link"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Project details <i class="bi bi-arrow-up-right"></i
-                    ></a>
+                    >
+                      Project details
+                      <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
                   </div>
                 </div>
               </article>
@@ -709,11 +834,12 @@
                 <div class="project-visual">
                   <img
                     src="Chronos Timepieces.jpg"
-                    alt="Database project or ERD screenshot"
+                    alt="Chronos Timepieces database project screenshot"
                     class="project-image"
                     loading="lazy"
                     data-fallback="database"
-                  /><span class="project-image-label">PROJECT 04</span>
+                  />
+                  <span class="project-image-label">04</span>
                 </div>
                 <div class="project-content">
                   <p class="project-meta">E-COMMERCE · PHP · DATABASE</p>
@@ -725,14 +851,16 @@
                     monitoring and updating order statuses in real time.
                   </p>
                   <div class="project-footer">
-                    <span>PHP · CSS · JS · SQLITE · XAMPP</span
-                    ><a
+                    <span class="project-stack">PHP · CSS · JS · SQLITE · XAMPP</span>
+                    <a
                       href="https://github.com/"
                       class="project-link"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Project details <i class="bi bi-arrow-up-right"></i
-                    ></a>
+                    >
+                      Project details
+                      <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
                   </div>
                 </div>
               </article>
@@ -743,11 +871,12 @@
                 <div class="project-visual">
                   <img
                     src="WebDev.png"
-                    alt="Project 05 screenshot"
+                    alt="Web Development Submissions screenshot"
                     class="project-image"
                     loading="lazy"
                     data-fallback="project"
-                  /><span class="project-image-label">PROJECT 05</span>
+                  />
+                  <span class="project-image-label">05</span>
                 </div>
                 <div class="project-content">
                   <p class="project-meta">WEB DEVELOPMENT SUBMISSIONS</p>
@@ -758,14 +887,16 @@
                     page layouts to interactive front-end features.
                   </p>
                   <div class="project-footer">
-                    <span>HTML · CSS · JS · BOOTSTRAP</span
-                    ><a
+                    <span class="project-stack">HTML · CSS · JS · BOOTSTRAP</span>
+                    <a
                       href="https://mrcsrcna.github.io/WebDev/index.html"
                       class="project-link"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Project details <i class="bi bi-arrow-up-right"></i
-                    ></a>
+                    >
+                      Project details
+                      <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
                   </div>
                 </div>
               </article>
@@ -774,12 +905,11 @@
         </div>
       </section>
 
-
       <section id="contact" class="section-space section-dark">
         <div class="container">
-          <div class="row gy-4 align-items-end">
+          <div class="row gy-4 align-items-end reveal">
             <div class="col-lg-8">
-              <p class="eyebrow">06 — CONTACT</p>
+              <p class="eyebrow">05 — CONTACT</p>
               <h2 class="contact-title">
                 Have a project<br />in <em>mind?</em>
               </h2>
@@ -792,31 +922,32 @@
               <a
                 href="mailto:andreisercena@gmail.com"
                 class="button button-light"
-                >Send me an email <i class="bi bi-arrow-up-right"></i
-              ></a>
+              >
+                Send me an email
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
-          <div class="contact-details row g-3">
+
+          <div class="contact-details row g-3 reveal">
             <div class="col-md-4">
-              <span class="contact-label">EMAIL</span
-              ><a href="mailto:andreisercena@gmail.com"
+              <span class="contact-label">EMAIL</span>
+              <a href="mailto:andreisercena@gmail.com"
                 >andreisercena@gmail.com</a
               >
             </div>
-
             <div class="col-md-4">
-              <span class="contact-label">GITHUB</span
-              ><a
+              <span class="contact-label">GITHUB</span>
+              <a
                 href="https://github.com/mrcsrcna"
                 target="_blank"
                 rel="noopener noreferrer"
-                >mrcsrcna</a
+                >github.com/mrcsrcna</a
               >
             </div>
-
             <div class="col-md-4">
-              <span class="contact-label">LOCATION</span
-              ><span>Philippines</span>
+              <span class="contact-label">LOCATION</span>
+              <span>Philippines</span>
             </div>
           </div>
         </div>
@@ -825,16 +956,21 @@
 
     <footer class="site-footer">
       <div
-        class="container d-flex flex-column flex-md-row justify-content-between gap-2"
+        class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2"
       >
         <span class="footer-brand">
-          <img src="Logo.svg" alt="" class="logo-img logo-img-footer" aria-hidden="true" />
+          <img
+            src="Logo.svg"
+            alt=""
+            class="logo-img logo-img-footer"
+            aria-hidden="true"
+          />
           © <span id="currentYear">2026</span> Marc Andrei Sercena
         </span>
-        <span
-          >Portfolio 2026 · Built with HTML, CSS, Bootstrap &amp;
-          JavaScript</span
-        >
+        <span>
+          Portfolio <span id="footerYear">2026</span> · Built with HTML, CSS,
+          Bootstrap &amp; JavaScript
+        </span>
       </div>
     </footer>
 
