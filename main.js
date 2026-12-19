@@ -228,6 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
         database: "CHRONOS TIMEPIECES",
         project: "WEB DEVELOPMENT SUBMISSIONS",
         catering: "MARDI'S BITES AND BLISS",
+        f1: "GRIDLINE · F1 2026 SHOWCASE",
       };
       const icons = {
         portrait: "bi-person-bounding-box",
@@ -237,6 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
         database: "bi-database",
         project: "bi-code-square",
         catering: "bi-calendar2-check",
+        f1: "bi-speedometer2",
       };
 
       const placeholder = document.createElement("div");
