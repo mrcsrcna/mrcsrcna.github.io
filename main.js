@@ -227,6 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
         game: "DEADZONE SURVIVAL",
         database: "CHRONOS TIMEPIECES",
         project: "WEB DEVELOPMENT SUBMISSIONS",
+        catering: "MARDI'S BITES AND BLISS",
       };
       const icons = {
         portrait: "bi-person-bounding-box",
@@ -235,6 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
         game: "bi-controller",
         database: "bi-database",
         project: "bi-code-square",
+        catering: "bi-calendar2-check",
       };
 
       const placeholder = document.createElement("div");
